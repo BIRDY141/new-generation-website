@@ -7,8 +7,7 @@
     <link rel="icon" type="image/png" href="pics/favicon.png">
     
     <!-- Dark Mode FOUC Prevention -->
-  <script>
-        // Defaults to light mode unless the user explicitly toggled dark mode previously
+    <script>
         if (localStorage.theme === 'dark') {
             document.documentElement.classList.add('dark');
         } else {
@@ -63,13 +62,12 @@
 </head>
 <body class="bg-gray-50 text-gray-800 dark:bg-darkBg dark:text-gray-200 transition-colors duration-300">
 
-    <!-- TEMP NAVIGATION BAR -->
-  <nav class="fixed w-full z-50 bg-white/95 dark:bg-darkNav/95 backdrop-blur-lg shadow-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed w-full z-50 bg-white/95 dark:bg-darkNav/95 backdrop-blur-lg shadow-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
         <div id="google_translate_element" class="hidden"></div>
         <div id="navbar-placeholder"></div>
     </nav>
-    <!-- END TEMP NAVIGATION BAR -->
-    <script src="nav-loader.js"></script>
+    <script src="nav-loader.js?v=8"></script>
 
     <!-- Header Section -->
     <header class="relative pt-28 pb-12 md:pt-36 md:pb-16 bg-[#001c38] text-white overflow-hidden flex items-center justify-center border-b border-sky-900/40">
@@ -84,10 +82,7 @@
     <main class="py-16 md:py-24 relative overflow-hidden bg-gray-50 dark:bg-darkBg transition-colors duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             
-            <div class="bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 grid grid-cols-1 md:grid-cols-2 overflow-hidden" data-aos="fade-up">
-                
-                <!-- Background City Overlay -->
-                <div class="absolute inset-0 bg-[url('https://img.freepik.com/free-vector/skyline_1057-128.jpg?w=1000')] bg-cover bg-center opacity-[0.03] dark:opacity-[0.05] z-0 pointer-events-none"></div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-100 dark:border-gray-700 grid grid-cols-1 md:grid-cols-2 overflow-hidden relative" data-aos="fade-up">
                 
                 <!-- Left Column: Google Map -->
                 <section class="p-8 md:p-12 relative z-10 border-b md:border-b-0 md:border-r border-gray-100 dark:border-gray-700">
@@ -242,64 +237,6 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
         AOS.init({ once: true, offset: 50, duration: 800 });
-
-        // Mobile Menu Logic
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuIcon = mobileBtn.querySelector('i');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        const mobileDropdownBtns = document.querySelectorAll('.mobile-dropdown-btn');
-
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            if(mobileMenu.classList.contains('hidden')) {
-                mobileMenuIcon.classList.remove('fa-xmark');
-                mobileMenuIcon.classList.add('fa-bars');
-            } else {
-                mobileMenuIcon.classList.remove('fa-bars');
-                mobileMenuIcon.classList.add('fa-xmark');
-            }
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenuIcon.classList.remove('fa-xmark');
-                mobileMenuIcon.classList.add('fa-bars');
-            });
-        });
-
-        mobileDropdownBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                const content = this.nextElementSibling;
-                const icon = this.querySelector('i.fa-caret-down');
-                content.classList.toggle('hidden');
-                content.classList.toggle('flex');
-                icon.style.transform = content.classList.contains('hidden') ? "rotate(0deg)" : "rotate(180deg)";
-            });
-        });
-
-        // Theme Toggle Logic
-        const html = document.documentElement;
-        const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
-        const themeIcons = document.querySelectorAll('.theme-icon');
-
-        function updateIcons() {
-            const isDark = html.classList.contains('dark');
-            themeIcons.forEach(icon => {
-                icon.classList.remove(isDark ? 'fa-moon' : 'fa-sun');
-                icon.classList.add(isDark ? 'fa-sun' : 'fa-moon');
-            });
-        }
-
-        updateIcons();
-        themeToggleBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                html.classList.toggle('dark');
-                localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-                updateIcons();
-            });
-        });
     </script>
 </body>
 </html>

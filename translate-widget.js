@@ -1,9 +1,4 @@
-// Universal EN <-> FR translation toggle, powered by Google Website Translator.
-// Include this file on every page (it drives any button with class="lang-toggle-btn").
-// Note: the #google_translate_element mount point must live in each page's own
-// static HTML (not inside the fetched navbar.html) so it exists before Google's
-// script tries to attach the widget to it.
-
+// translate-widget.js
 function googleTranslateElementInit() {
     new google.translate.TranslateElement(
         { pageLanguage: 'en', includedLanguages: 'en,fr', autoDisplay: false },
@@ -17,15 +12,27 @@ function currentLang() {
 }
 
 function setSiteLanguage(lang) {
-    // Toggling the live Google dropdown repeatedly (en -> fr -> en -> fr ...)
-    // leaves Google's widget in a broken internal state after the first
-    // revert. Setting the cookie and reloading is the reliable path --
-    // Google's widget reads this cookie fresh on every page load.
+    var domain = window.location.hostname;
+    
     if (lang === 'en') {
-        document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;';
+        // Nuke cookies across all possible domain and subdomain combinations
+        var domainsToClear = [domain, '.' + domain];
+        if (domain.startsWith('www.')) {
+            var rootDomain = domain.substring(4);
+            domainsToClear.push(rootDomain);
+            domainsToClear.push('.' + rootDomain);
+        }
+        
+        domainsToClear.forEach(function(d) {
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + d + ';';
+        });
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
     } else {
-        document.cookie = 'googtrans=/en/' + lang + ';path=/;max-age=31536000';
+        // Set French translation cookies
+        document.cookie = 'googtrans=/en/' + lang + '; path=/; max-age=31536000';
+        document.cookie = 'googtrans=/en/' + lang + '; domain=.' + domain + '; path=/; max-age=31536000';
     }
+    
     location.reload();
 }
 
@@ -43,30 +50,53 @@ function hideGoogleBanner() {
     if (banner) banner.style.display = 'none';
     document.body.style.top = '0px';
 
-    // Also nuke the "Original text" hover/click card Google shows when you
-    // interact with translated text.
     var tooltip = document.getElementById('goog-gt-tt');
     if (tooltip) tooltip.style.display = 'none';
+    
+    document.querySelectorAll('.skiptranslate').forEach(function(el) {
+        if(el.nodeName === 'IFRAME') {
+             el.style.display = 'none';
+        }
+    });
+}
+
+function protectBrandNames() {
+    const brandRegex = /New Generation/g;
+    const ignoreClass = 'notranslate';
+
+    function walkDOM(node) {
+        if (node.nodeType === 3) { 
+            const text = node.nodeValue;
+            if (brandRegex.test(text) && node.parentNode && !node.parentNode.classList.contains(ignoreClass)) {
+                const span = document.createElement('span');
+                span.innerHTML = text.replace(brandRegex, '<span class="notranslate" translate="no">$&</span>');
+                node.parentNode.replaceChild(span, node);
+            }
+        } else if (node.nodeType === 1 && node.nodeName !== 'SCRIPT' && node.nodeName !== 'STYLE' && !node.classList.contains(ignoreClass)) {
+            for (let i = 0; i < node.childNodes.length; i++) {
+                walkDOM(node.childNodes[i]);
+            }
+        }
+    }
+    
+    walkDOM(document.body);
 }
 
 document.addEventListener('DOMContentLoaded', function () {
     updateLangButtons(currentLang());
+    protectBrandNames();
 
-    // Belt-and-suspenders: also force the banner away via JS, in case the
-    // CSS rule loses a race with Google injecting it.
-    setInterval(hideGoogleBanner, 500);
+    setInterval(hideGoogleBanner, 100);
 
-    // navbar.html (and its FR/EN button) is injected asynchronously after this
-    // point on most pages, so watch for it and sync the label once it appears.
     var observer = new MutationObserver(function () {
         if (document.querySelector('.lang-toggle-btn')) {
             updateLangButtons(currentLang());
+            protectBrandNames();
             observer.disconnect();
         }
     });
     observer.observe(document.body, { childList: true, subtree: true });
 
-    // Delegated click handler works regardless of when the button shows up.
     document.addEventListener('click', function (e) {
         var btn = e.target.closest('.lang-toggle-btn');
         if (!btn) return;

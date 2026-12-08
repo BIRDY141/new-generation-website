@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Solutions | New Generation</title>
+    <link rel="icon" type="image/png" href="pics/favicon.png">
+    
+    <script>
+        if (localStorage.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#d9611e', 
+                        brandBlue: '#003366', 
+                        darkBg: '#090d16',
+                        darkNav: '#0f172a',
+                        darkCard: '#111827',
+                        cardBlue: '#0ea5e9'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="translate-widget.css">
+    <script src="translate-widget.js"></script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        .dark ::-webkit-scrollbar-track { background: #090d16; }
+        ::-webkit-scrollbar-thumb { background: #d9611e; border-radius: 4px; }
+        
+        .dropdown-menu { display: none; }
+        .group:hover .dropdown-menu { display: block; }
+    </style>
+</head>
+<body class="bg-white dark:bg-[#0b101b] text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <!-- NAVIGATION BAR PLACEHOLDER -->
+    <nav class="fixed w-full z-50 bg-white/95 dark:bg-darkNav/95 backdrop-blur-lg shadow-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div id="google_translate_element" class="hidden"></div>
+        <div id="navbar-placeholder"></div>
+    </nav>
+    <script src="nav-loader.js?v=7"></script>
+
+    <!-- HERO SECTION -->
+    <header class="relative pt-32 pb-16 md:pt-40 md:pb-24 bg-[#001c38] text-white overflow-hidden flex flex-col items-center justify-center border-b border-sky-900/40">
+        <div class="absolute inset-0 bg-[url('pics/dairy-bg.jpg')] bg-cover bg-center opacity-20 mix-blend-overlay"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#001830] to-transparent z-0"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 text-center w-full">
+            <!-- Breadcrumbs -->
+            <div class="flex items-center justify-center gap-2 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-6" data-aos="fade-up">
+                <a href="index.html" class="hover:text-brandOrange transition-colors">Home</a>
+                <i class="fa-solid fa-chevron-right text-[10px] text-gray-500"></i>
+                <a href="dairy-overview.html" class="hover:text-brandOrange transition-colors">Dairy Supplies</a>
+                <i class="fa-solid fa-chevron-right text-[10px] text-gray-500"></i>
+                <span class="text-brandOrange">Dairy Solutions</span>
+            </div>
+
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white mb-4" data-aos="zoom-in" data-aos-duration="800">
+                Dairy Solutions
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto font-light" data-aos="fade-up" data-aos-delay="100">
+                 We offer special recipes which ensures better quality and economical solutions 
+            </p>
+            <div class="w-16 h-1.5 bg-brandOrange mx-auto rounded-full mt-8" data-aos="zoom-in" data-aos-delay="200"></div>
+        </div>
+    </header>
+
+    <!-- INDUSTRIAL SUPPLIES GRID (Copied 1:1) -->
+    <section id="industrial" class="py-24 bg-white dark:bg-[#0b101b] relative transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">Our Dairy Solutions</h2>
+                <div class="w-20 h-1 bg-brandOrange mx-auto rounded-full mt-3 mb-4"></div>
+                <p class="text-gray-600 dark:text-gray-400 text-sm sm:text-base">
+                    High-performance milk powders, fats, fruit preparations, and customized dairy formulations engineered for large-scale food manufacturing.
+                </p>
+            </div>
+
+            <!-- 5 Industrial Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                
+                <!-- 1. Bakery Card (Blue Accent) -->
+                <div class="relative bg-slate-50 dark:bg-[#111827] rounded-2xl p-6 pt-12 shadow-lg border border-gray-200 dark:border-blue-500/70 hover:border-blue-500 dark:hover:border-blue-400 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white dark:bg-[#111827] border-2 border-blue-500 flex items-center justify-center text-blue-500 dark:text-blue-400 text-xl shadow-lg">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-center text-gray-900 dark:text-white mb-2">Bakery</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-xs text-center leading-relaxed">
+                            We supply a variety of dairy ingredients for the bakery sector, used for bread or pastry mixes, biscuits, cakes, and pancakes.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="bakery.html" class="block w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors shadow-md">
+                            Bakery
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Chocolate Card (Red Accent) -->
+                <div class="relative bg-slate-50 dark:bg-[#111827] rounded-2xl p-6 pt-12 shadow-lg border border-gray-200 dark:border-rose-500/70 hover:border-rose-500 dark:hover:border-rose-400 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white dark:bg-[#111827] border-2 border-rose-500 flex items-center justify-center text-rose-500 dark:text-rose-400 text-xl shadow-lg">
+                        <i class="fa-solid fa-cookie"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-center text-gray-900 dark:text-white mb-2">Chocolate</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-xs text-center leading-relaxed">
+                            Whole and skimmed milk powders tailored to interact with cocoa butter and deliver creamy flavor to fine chocolate and confectionery lines.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="chocolate.html" class="block w-full py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors shadow-md">
+                            Chocolate
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Dairy Card (Emerald Accent) -->
+                <div class="relative bg-slate-50 dark:bg-[#111827] rounded-2xl p-6 pt-12 shadow-lg border border-gray-200 dark:border-emerald-500/70 hover:border-emerald-500 dark:hover:border-emerald-400 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white dark:bg-[#111827] border-2 border-emerald-500 flex items-center justify-center text-emerald-500 dark:text-emerald-400 text-xl shadow-lg">
+                        <i class="fa-solid fa-cow"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-center text-gray-900 dark:text-white mb-2">Dairy</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-xs text-center leading-relaxed">
+                            Skimmed and fatfilled milk powders to elevate texture and protein in desserts, yogurts, and artisan cheese varieties.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="dairy-industrial.html" class="block w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors shadow-md">
+                            Dairy
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Ice Cream Card (Cyan Accent) -->
+                <div class="relative bg-slate-50 dark:bg-[#111827] rounded-2xl p-6 pt-12 shadow-lg border border-gray-200 dark:border-cyan-500/70 hover:border-cyan-500 dark:hover:border-cyan-400 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="400">
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white dark:bg-[#111827] border-2 border-cyan-500 flex items-center justify-center text-cyan-500 dark:text-cyan-400 text-xl shadow-lg">
+                        <i class="fa-solid fa-ice-cream"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-center text-gray-900 dark:text-white mb-2">Ice Cream</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-xs text-center leading-relaxed">
+                            Custom milk protein blends and liquid creams formulated to master aeration, melting resistance, and silky texture.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="ice-cream.html" class="block w-full py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors shadow-md">
+                            Ice Cream
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 5. Fruit Fillings Card (Purple Accent) -->
+                <div class="relative bg-slate-50 dark:bg-[#111827] rounded-2xl p-6 pt-12 shadow-lg border border-gray-200 dark:border-purple-500/70 hover:border-purple-500 dark:hover:border-purple-400 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group" data-aos="fade-up" data-aos-delay="500">
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-white dark:bg-[#111827] border-2 border-purple-500 flex items-center justify-center text-purple-500 dark:text-purple-400 text-xl shadow-lg">
+                        <i class="fa-solid fa-apple-whole"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-center text-gray-900 dark:text-white mb-2">Fruit Fillings</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-xs text-center leading-relaxed">
+                            Bake-stable, high-fruit preparations and pie fillings manufactured for bakery pastries, tarts, cakes, and dairy desserts.
+                        </p>
+                    </div>
+                    <div class="mt-6">
+                        <a href="fruit-fillings.html" class="block w-full py-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs uppercase tracking-wider text-center transition-colors shadow-md">
+                            Fruit Fillings
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-brandBlue text-white relative mt-12 border-t-[6px] border-brandOrange">
+        <div class="absolute -top-12 left-4 lg:left-32 z-10 transition-transform duration-300 hover:-translate-y-1 cursor-default">
+            <div class="bg-cardBlue text-white text-2xl italic font-semibold px-8 py-3 shadow-lg rounded-t-sm inline-block">
+                Get in Touch
+            </div>
+            <div class="w-0 h-0 border-t-[10px] border-t-cardBlue border-l-[10px] border-l-transparent absolute top-0 -left-[10px]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-cardBlue flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3 class="text-xl text-brandOrange uppercase font-medium">Our Locations</h3>
+                    </div>
+                    <div class="w-full h-48 rounded-lg overflow-hidden shadow-md border border-slate-700 relative">
+                        <iframe src="https://maps.google.com/maps?q=29.948672227543863,30.92405641222272&z=17&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-cardBlue flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-house"></i>
+                        </div>
+                        <h3 class="text-xl text-brandOrange uppercase font-medium">Contact Information</h3>
+                    </div>
+                    <ul class="space-y-6">
+                        <li class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-brandOrange flex-shrink-0 flex items-center justify-center mt-1">
+                                <i class="fa-solid fa-location-dot text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-200 leading-relaxed text-sm">Building 1000, street 25, District 5,<br>6th of October city</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-8 h-8 rounded-full bg-brandOrange flex-shrink-0 flex items-center justify-center">
+                                <i class="fa-solid fa-phone text-white text-sm"></i>
+                            </div>
+                            <span class="text-gray-200 text-sm">+202 36923268</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <div class="w-8 h-8 rounded-full bg-brandOrange flex-shrink-0 flex items-center justify-center">
+                                <i class="fa-solid fa-envelope text-white text-sm"></i>
+                            </div>
+                            <a href="mailto:info@newgeneration-eg.com" class="text-cardBlue hover:text-sky-300 text-sm transition-colors">info@newgeneration-eg.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-8 h-8 rounded-full bg-cardBlue flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <h3 class="text-xl text-brandOrange uppercase font-medium">Social Media</h3>
+                    </div>
+                    <div class="flex gap-4 mt-8">
+                        <a href="#" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brandBlue hover:bg-brandOrange hover:text-white transition-all text-xl shadow-md">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brandBlue hover:bg-brandOrange hover:text-white transition-all text-xl shadow-md">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-brandBlue hover:bg-brandOrange hover:text-white transition-all text-xl shadow-md">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-700/50 py-4 text-center text-sm text-gray-400 bg-brandBlue/90">
+            © 2026 New Generation. All Rights Reserved.
+        </div>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-6 right-6 p-3 rounded-full bg-brandOrange text-white shadow-2xl opacity-0 scale-90 transition-all duration-300 hover:scale-110 focus:outline-none z-50">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50, duration: 800 });
+
+        // Back to Top Logic
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                backToTopBtn.classList.remove('opacity-0', 'scale-90');
+                backToTopBtn.classList.add('opacity-100', 'scale-100');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'scale-100');
+                backToTopBtn.classList.add('opacity-0', 'scale-90');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
